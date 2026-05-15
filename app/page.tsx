@@ -6,125 +6,83 @@ export default function Home() {
   const [unlocked, setUnlocked] = useState(false);
   const [pin, setPin] = useState("");
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const [selectedItem, setSelectedItem] = useState<any | null>(null);
+  const [selectedItem, setSelectedItem] = useState<any>(null);
 
   const correctPin = "1432";
 
   // STORIES
   const stories = Array.from({ length: 32 }, (_, i) => ({
-    image: `/images/stories/${i + 1}.jpg`,
+    type: "image",
+    src: `/images/stories/${i + 1}.jpg`,
     note: "",
   }));
 
   // WHATSAPP
   const whatsappImages = [
-    { image: "/images/chats/a.jpg" },
-    { image: "/images/chats/b.jpg" },
-    { image: "/images/chats/c.jpg" },
-    { image: "/images/chats/d.jpg" },
-    { image: "/images/chats/e.jpg" },
-    { image: "/images/chats/f.png" },
-    { image: "/images/chats/g.png" },
-    { image: "/images/chats/h.png" },
-    { image: "/images/chats/i.png" },
-    { image: "/images/chats/j.png" },
+    "a","b","c","d","e","f","g","h","i","j",
+    "k","l","m","n","o","p","q","r","s","t",
+    "u","v","w","x","y","z",
+    "a1","a2","a3","a4"
+  ].map((name) => ({
+    type: "image",
+    src: `/images/chats/${name}.${["f","g","h","i","j","v","w","x","y"].includes(name) ? "png" : "jpg"}`,
+  }));
 
-    { image: "/images/chats/k.jpg" },
-    { image: "/images/chats/l.jpg" },
-    { image: "/images/chats/m.jpg" },
-    { image: "/images/chats/n.jpg" },
-    { image: "/images/chats/o.jpg" },
-    { image: "/images/chats/p.jpg" },
-    { image: "/images/chats/q.jpg" },
-    { image: "/images/chats/r.jpg" },
-    { image: "/images/chats/s.jpg" },
-    { image: "/images/chats/t.jpg" },
-
-    { image: "/images/chats/u.jpg" },
-    { image: "/images/chats/v.png" },
-    { image: "/images/chats/w.png" },
-    { image: "/images/chats/x.png" },
-    { image: "/images/chats/y.png" },
-    { image: "/images/chats/z.jpg" },
-
-    { image: "/images/chats/a1.jpg" },
-    { image: "/images/chats/a2.jpg" },
-    { image: "/images/chats/a3.jpg" },
-    { image: "/images/chats/a4.jpg" },
-  ];
-
-  // RANDOM STUFF
+  // RANDOM
   const randomStuff = [
-    { image: "/images/randomstuff/1.jpg" },
-    { image: "/images/randomstuff/2.jpg" },
-    { image: "/images/randomstuff/3.jpg" },
-    { image: "/images/randomstuff/4.jpg" },
-    { image: "/images/randomstuff/5.jpg" },
-    { image: "/images/randomstuff/6.jpg" },
-    { image: "/images/randomstuff/7.jpg" },
-    { image: "/images/randomstuff/8.png" },
-    { image: "/images/randomstuff/9.png" },
+    { type: "image", src: "/images/randomstuff/1.jpg" },
+    { type: "image", src: "/images/randomstuff/2.jpg" },
+    { type: "image", src: "/images/randomstuff/3.jpg" },
+    { type: "image", src: "/images/randomstuff/4.jpg" },
+    { type: "image", src: "/images/randomstuff/5.jpg" },
+    { type: "image", src: "/images/randomstuff/6.jpg" },
+    { type: "image", src: "/images/randomstuff/7.jpg" },
+    { type: "image", src: "/images/randomstuff/8.png" },
+    { type: "image", src: "/images/randomstuff/9.png" },
   ];
 
   // BDAY
   const bdayWishes = [
-    { image: "/images/bdays/1.png" },
-    { image: "/images/bdays/2.png" },
-    { image: "/images/bdays/3.jpeg" },
-    { image: "/images/bdays/4.jpeg" },
-    { image: "/images/bdays/5.jpeg" },
-    { image: "/images/bdays/6.jpeg" },
-    { image: "/images/bdays/7.jpeg" },
-    { image: "/images/bdays/8.jpeg" },
-    { image: "/images/bdays/9.jpeg" },
-    { image: "/images/bdays/10.jpeg" },
-    { image: "/images/bdays/11.png" },
+    { type: "image", src: "/images/bdays/1.png" },
+    { type: "image", src: "/images/bdays/2.png" },
+    { type: "image", src: "/images/bdays/3.jpeg" },
+    { type: "image", src: "/images/bdays/4.jpeg" },
+    { type: "image", src: "/images/bdays/5.jpeg" },
+    { type: "image", src: "/images/bdays/6.jpeg" },
+    { type: "image", src: "/images/bdays/7.jpeg" },
+    { type: "image", src: "/images/bdays/8.jpeg" },
+    { type: "image", src: "/images/bdays/9.jpeg" },
+    { type: "image", src: "/images/bdays/10.jpeg" },
+    { type: "image", src: "/images/bdays/11.png" },
   ];
 
   // VIDEOS
   const videosGallery = [
-    { video: "/videos/1.mp4" },
-    { video: "/videos/2.mp4" },
-    { video: "/videos/3.mp4" },
-    { video: "/videos/4.mp4" },
-    { video: "/videos/5.mp4" },
-    { video: "/videos/6.mp4" },
-    { video: "/videos/7.mp4" },
-    { video: "/videos/8.mp4" },
-    { video: "/videos/9.mp4" },
-    { video: "/videos/10.mp4" },
-    { video: "/videos/11.mp4" },
-
-    { video: "/videos/a.mp4" },
-    { video: "/videos/b.mp4" },
-    { video: "/videos/c.mp4" },
-  ];
+    "1","2","3","4","5","6","7","8","9","10","11","a","b","c"
+  ].map((name) => ({
+    type: "video",
+    src: `/videos/${name}.mp4`,
+  }));
 
   // PDFS
   const pdfFiles = [
     {
+      type: "pdf",
       title: "Magazine",
-      file: "/pdfs/final.pdf",
+      src: "/pdfs/final.pdf",
     },
     {
+      type: "pdf",
       title: "For Fun",
-      file: "/pdfs/offer.pdf",
+      src: "/pdfs/offer.pdf",
     },
     {
+      type: "pdf",
       title: "Bday @ 2024",
-      file: "/pdfs/Read me.pdf",
+      src: "/pdfs/read-me.pdf",
     },
   ];
 
-  const handleUnlock = () => {
-    if (pin === correctPin) {
-      setUnlocked(true);
-    } else {
-      alert("Wrong Password");
-    }
-  };
-
-  // CURRENT GALLERY
   const currentGallery =
     activeSection === "stories"
       ? stories
@@ -140,36 +98,41 @@ export default function Home() {
       ? pdfFiles
       : [];
 
-  // PASSWORD SCREEN
+  const handleUnlock = () => {
+    if (pin === correctPin) {
+      setUnlocked(true);
+    } else {
+      alert("Wrong Password");
+    }
+  };
+
   if (!unlocked) {
     return (
       <main className="min-h-screen bg-[#0f0f0f] flex items-center justify-center px-6">
-        <div className="w-full max-w-sm">
-          <div className="bg-[#171717] border border-[#2a2a2a] rounded-3xl p-8">
-            <h1 className="text-white text-3xl font-semibold text-center mb-3">
-              Memory Archive
-            </h1>
+        <div className="bg-[#171717] border border-[#2a2a2a] rounded-3xl p-8 w-full max-w-sm">
+          <h1 className="text-white text-3xl font-semibold text-center mb-3">
+            Memory Archive
+          </h1>
 
-            <p className="text-gray-400 text-sm text-center mb-10">
-              Enter passcode
-            </p>
+          <p className="text-gray-400 text-sm text-center mb-10">
+            Enter passcode
+          </p>
 
-            <input
-              type="password"
-              maxLength={4}
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              placeholder="••••"
-              className="w-full bg-[#222222] border border-[#333333] rounded-2xl py-4 text-center text-white text-2xl tracking-[10px] outline-none"
-            />
+          <input
+            type="password"
+            maxLength={4}
+            value={pin}
+            onChange={(e) => setPin(e.target.value)}
+            placeholder="••••"
+            className="w-full bg-[#222222] border border-[#333333] rounded-2xl py-4 text-center text-white text-2xl tracking-[10px] outline-none"
+          />
 
-            <button
-              onClick={handleUnlock}
-              className="w-full bg-pink-300 text-black font-medium py-4 rounded-2xl mt-6"
-            >
-              Unlock
-            </button>
-          </div>
+          <button
+            onClick={handleUnlock}
+            className="w-full bg-pink-300 text-black font-medium py-4 rounded-2xl mt-6"
+          >
+            Unlock
+          </button>
         </div>
       </main>
     );
@@ -177,101 +140,58 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#0f0f0f] text-white flex justify-center">
-      <div className="w-full max-w-[430px]">
+      <div className="w-full max-w-[430px] px-5 pb-10">
 
-        {/* HEADER */}
-        <section className="px-5 pt-10 pb-6">
-          <h1 className="text-3xl font-semibold mb-2">
+        <section className="pt-10 pb-6">
+          <h1 className="text-3xl font-semibold">
             Memory Archive
           </h1>
-
-          
-          
         </section>
 
-        {/* HOME */}
         {!activeSection && (
-          <section className="px-5 space-y-5 pb-10">
+          <section className="space-y-5">
 
-            {/* STORIES */}
-            <div
-              onClick={() => setActiveSection("stories")}
-              className="relative overflow-hidden rounded-3xl border border-[#262626] bg-[#171717] cursor-pointer"
-            >
-              <img
-                src="/images/stories/1.jpg"
-                alt="stories"
-                className="w-full h-44 object-cover opacity-70"
-              />
+            {[
+              {
+                key: "stories",
+                title: "Insta Stories",
+                image: "/images/stories/1.jpg",
+              },
+              {
+                key: "whatsapp",
+                title: "WhatsApp Backup",
+                image: "/images/chats/a.jpg",
+              },
+              {
+                key: "random",
+                title: "Random Stuff",
+                image: "/images/randomstuff/1.jpg",
+              },
+              {
+                key: "bdays",
+                title: "Bday Wishes",
+                image: "/images/bdays/1.png",
+              },
+            ].map((card) => (
+              <div
+                key={card.key}
+                onClick={() => setActiveSection(card.key)}
+                className="relative overflow-hidden rounded-3xl border border-[#262626] bg-[#171717] cursor-pointer"
+              >
+                <img
+                  src={card.image}
+                  className="w-full h-44 object-cover opacity-70"
+                />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
 
-              <div className="absolute bottom-0 left-0 p-5">
-                <h2 className="text-2xl font-semibold">
-                  Insta Stories
-                </h2>
+                <div className="absolute bottom-0 left-0 p-5">
+                  <h2 className="text-2xl font-semibold">
+                    {card.title}
+                  </h2>
+                </div>
               </div>
-            </div>
-
-            {/* WHATSAPP */}
-            <div
-              onClick={() => setActiveSection("whatsapp")}
-              className="relative overflow-hidden rounded-3xl border border-[#262626] bg-[#171717] cursor-pointer"
-            >
-              <img
-                src="/images/chats/a.jpg"
-                alt="whatsapp"
-                className="w-full h-44 object-cover opacity-70"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-
-              <div className="absolute bottom-0 left-0 p-5">
-                <h2 className="text-2xl font-semibold">
-                  WhatsApp Backup
-                </h2>
-              </div>
-            </div>
-
-            {/* RANDOM */}
-            <div
-              onClick={() => setActiveSection("random")}
-              className="relative overflow-hidden rounded-3xl border border-[#262626] bg-[#171717] cursor-pointer"
-            >
-              <img
-                src="/images/randomstuff/1.jpg"
-                alt="random"
-                className="w-full h-44 object-cover opacity-70"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-
-              <div className="absolute bottom-0 left-0 p-5">
-                <h2 className="text-2xl font-semibold">
-                  Random Stuff
-                </h2>
-              </div>
-            </div>
-
-            {/* BDAY */}
-            <div
-              onClick={() => setActiveSection("bdays")}
-              className="relative overflow-hidden rounded-3xl border border-[#262626] bg-[#171717] cursor-pointer"
-            >
-              <img
-                src="/images/bdays/1.png"
-                alt="bdays"
-                className="w-full h-44 object-cover opacity-70"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-
-              <div className="absolute bottom-0 left-0 p-5">
-                <h2 className="text-2xl font-semibold">
-                  Bday Wishes
-                </h2>
-              </div>
-            </div>
+            ))}
 
             {/* VIDEOS */}
             <div
@@ -280,11 +200,11 @@ export default function Home() {
             >
               <video
                 src="/videos/1.mp4"
-                className="w-full h-44 object-cover opacity-70"
                 muted
+                className="w-full h-44 object-cover opacity-70"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
 
               <div className="absolute bottom-0 left-0 p-5">
                 <h2 className="text-2xl font-semibold">
@@ -296,14 +216,14 @@ export default function Home() {
             {/* PDFS */}
             <div
               onClick={() => setActiveSection("pdfs")}
-              className="relative overflow-hidden rounded-3xl border border-[#262626] bg-[#171717] cursor-pointer h-44 flex items-center justify-center"
+              className="h-44 rounded-3xl border border-[#262626] bg-[#171717] flex items-center justify-center cursor-pointer"
             >
               <div className="text-center">
                 <h2 className="text-2xl font-semibold">
                   PDFs
                 </h2>
 
-                <p className="text-sm text-gray-300 mt-2">
+                <p className="text-sm text-gray-400 mt-2">
                   3 documents
                 </p>
               </div>
@@ -312,13 +232,12 @@ export default function Home() {
           </section>
         )}
 
-        {/* GALLERY */}
         {activeSection && (
-          <section className="px-4 pb-10">
+          <section>
 
             <button
               onClick={() => setActiveSection(null)}
-              className="mb-6 bg-[#1c1c1c] border border-[#333333] px-5 py-3 rounded-2xl"
+              className="mb-6 mt-2 bg-[#1c1c1c] border border-[#333333] px-5 py-3 rounded-2xl"
             >
               ← Back
             </button>
@@ -331,33 +250,36 @@ export default function Home() {
                   className="bg-[#171717] border border-[#262626] rounded-2xl overflow-hidden"
                 >
 
-                  {activeSection === "videos" ? (
-                    <video
-                      src={item.video}
+                  {item.type === "image" && (
+                    <img
+                      src={item.src}
                       onClick={() => setSelectedItem(item)}
-                      className="w-full aspect-[9/16] object-cover bg-black cursor-pointer hover:scale-[1.02] transition"
+                      className="w-full aspect-[9/16] object-contain bg-black cursor-pointer"
+                    />
+                  )}
+
+                  {item.type === "video" && (
+                    <video
+                      src={item.src}
+                      onClick={() => setSelectedItem(item)}
+                      className="w-full aspect-[9/16] object-cover bg-black cursor-pointer"
                       muted
                     />
-                  ) : activeSection === "pdfs" ? (
+                  )}
+
+                  {item.type === "pdf" && (
                     <div
-                      onClick={() => window.open(item.file, "_blank")}
-                      className="w-full aspect-[9/16] bg-[#202020] flex flex-col items-center justify-center cursor-pointer hover:bg-[#2a2a2a] transition"
+                      onClick={() => window.open(item.src, "_blank")}
+                      className="w-full aspect-[9/16] flex flex-col items-center justify-center bg-[#202020] cursor-pointer"
                     >
                       <div className="text-5xl mb-3">
                         📄
                       </div>
 
-                      <p className="text-xs text-center px-2 text-gray-300">
+                      <p className="text-xs text-center px-2">
                         {item.title}
                       </p>
                     </div>
-                  ) : (
-                    <img
-                      src={item.image}
-                      alt={`img-${index}`}
-                      onClick={() => setSelectedItem(item)}
-                      className="w-full aspect-[9/16] object-contain bg-black cursor-pointer hover:scale-[1.02] transition"
-                    />
                   )}
 
                 </div>
@@ -368,7 +290,6 @@ export default function Home() {
           </section>
         )}
 
-        {/* FULLSCREEN */}
         {selectedItem && (
           <div className="fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center p-4">
 
@@ -379,74 +300,21 @@ export default function Home() {
               ×
             </button>
 
-            {(() => {
-              const currentIndex = currentGallery.findIndex((item: any) =>
-                activeSection === "videos"
-                  ? item.video === selectedItem.video
-                  : item.image === selectedItem.image
-              );
+            {selectedItem.type === "image" && (
+              <img
+                src={selectedItem.src}
+                className="max-h-[85vh] rounded-3xl"
+              />
+            )}
 
-              const prevItem =
-                currentIndex > 0
-                  ? currentGallery[currentIndex - 1]
-                  : null;
-
-              const nextItem =
-                currentIndex < currentGallery.length - 1
-                  ? currentGallery[currentIndex + 1]
-                  : null;
-
-              return (
-                <>
-                  {activeSection === "videos" ? (
-                    <video
-                      src={selectedItem.video}
-                      controls
-                      autoPlay
-                      className="max-h-[80vh] rounded-3xl"
-                    />
-                  ) : (
-                    <img
-                      src={selectedItem.image}
-                      alt="preview"
-                      className="max-h-[80vh] rounded-3xl"
-                    />
-                  )}
-
-                  {selectedItem.note && (
-                    <div className="mt-5 bg-white/10 border border-white/10 rounded-2xl px-5 py-4 max-w-[90%]">
-                      <p className="text-gray-200 text-sm leading-7 text-center italic">
-                        {selectedItem.note}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="flex gap-4 mt-6">
-
-                    <button
-                      disabled={!prevItem}
-                      onClick={() =>
-                        prevItem && setSelectedItem(prevItem)
-                      }
-                      className="bg-white/10 border border-white/20 px-6 py-3 rounded-2xl text-white disabled:opacity-30"
-                    >
-                      Previous
-                    </button>
-
-                    <button
-                      disabled={!nextItem}
-                      onClick={() =>
-                        nextItem && setSelectedItem(nextItem)
-                      }
-                      className="bg-white/10 border border-white/20 px-6 py-3 rounded-2xl text-white disabled:opacity-30"
-                    >
-                      Next
-                    </button>
-
-                  </div>
-                </>
-              );
-            })()}
+            {selectedItem.type === "video" && (
+              <video
+                src={selectedItem.src}
+                controls
+                autoPlay
+                className="max-h-[85vh] rounded-3xl"
+              />
+            )}
 
           </div>
         )}
