@@ -6,7 +6,7 @@ export default function Home() {
   const [unlocked, setUnlocked] = useState(false);
   const [pin, setPin] = useState("");
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const [selectedItem, setSelectedItem] = useState<any>(null);
+  const [selectedItem, setSelectedItem] = useState<any | null>(null);
 
   const correctPin = "1432";
 
@@ -325,7 +325,7 @@ export default function Home() {
 
             <div className="grid grid-cols-4 gap-2">
 
-              {currentGallery.map((item, index) => (
+              {currentGallery.map((item: any, index: number) => (
                 <div
                   key={index}
                   className="bg-[#171717] border border-[#262626] rounded-2xl overflow-hidden"
@@ -380,7 +380,7 @@ export default function Home() {
             </button>
 
             {(() => {
-              const currentIndex = currentGallery.findIndex((item) =>
+              const currentIndex = currentGallery.findIndex((item: any) =>
                 activeSection === "videos"
                   ? item.video === selectedItem.video
                   : item.image === selectedItem.image
